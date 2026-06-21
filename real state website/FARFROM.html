@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dream Homes Real Estate</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .logo-img{
+    width:180px;
+    height:60px;
+    object-fit:contain;}
+    .slider-img{
+    height:90vh;
+    object-fit:cover;
+    filter:brightness(60%);
+}
+body{
+    background-color: #0f172a;
+    color: #e5e7eb;
+}
+
+/* Navbar */
+.navbar{
+    background-color: #F7F7F7 !important;
+}
+.navbar .nav-link {
+    color: black !important;
+}
+
+.navbar .nav-link:hover {
+    color: #423f31 !important;
+}
+
+/* Hero */
+.hero{
+    background-color: #0b1220;
+}
+
+.overlay{
+    background: rgba(0,0,0,0.6);
+}
+
+/* Cards */
+.card{
+    background-color: #111827;
+    color: #e5e7eb;
+    border: 1px solid #1f2937;
+}
+
+/* Inputs */
+.form-control{
+    background-color: #0b1220;
+    color: white;
+    border: 1px solid #374151;
+}
+
+.form-control::placeholder{
+    color: #9ca3af;
+}
+
+/* Buttons hover */
+.btn-dark{
+    background-color: #1f2937;
+    border: none;
+}
+
+.btn-dark:hover{
+    background-color: #374151;
+}
+
+/* Sections */
+#about, #contact{
+    background-color: #0b1220 !important;
+    color: #e5e7eb;
+}
+
+/* Footer */
+footer{
+    background-color: #111827 !important;
+}
+
+.carousel-caption{
+    bottom:30%;
+}
+
+.carousel-caption h1{
+    font-size:4rem;
+    font-weight:bold;
+}
+
+.carousel-caption p{
+    font-size:1.3rem;
+}
+
+@media(max-width:768px){
+
+.slider-img{
+    height:60vh;
+}
+
+.carousel-caption h1{
+    font-size:2rem;
+}
+
+}
+.property-card{
+    height:100%;
+}
+
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+  <div class="container">
+   <a class="navbar-brand" href="#">
+    <img src="c:\Users\M.A COMPUTERS\Desktop\real state website\b10b0867-1ec6-4232-b965-02386ab9e8c6.jfif" alt="Logo" class="logo-img">
+</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#properties">Properties</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<!-- Navbar End -->
+ 
+
+<!-- Slider Start -->
+<div id="homeSlider" class="carousel slide"
+     data-bs-ride="carousel"
+     data-bs-interval="3000">
+
+    <!-- Indicators -->
+    <div class="carousel-indicators">
+        <button type="button" data-bs-target="#homeSlider" data-bs-slide-to="0" class="active"></button>
+        <button type="button" data-bs-target="#homeSlider" data-bs-slide-to="1"></button>
+        <button type="button" data-bs-target="#homeSlider" data-bs-slide-to="2"></button>
+    </div>
+
+    <!-- Slides -->
+    <div class="carousel-inner">
+
+        <div class="carousel-item active">
+            <img src="c:\Users\M.A COMPUTERS\Desktop\real state website\8f0e396f-2361-4e0d-a4f6-2f387ef24dc3.jfif" class="d-block w-100 slider-img">
+        </div>
+
+        <div class="carousel-item">
+            <img src="c:\Users\M.A COMPUTERS\Desktop\real state website\530aa8df-24da-48be-b5fd-ce2f704f9ded.jfif" class="d-block w-100 slider-img">
+        </div>
+
+        <div class="carousel-item">
+            <img src="c:\Users\M.A COMPUTERS\Desktop\real state website\d0bd683f-bbea-4b69-ae77-101f657275f7.jfif" class="d-block w-100 slider-img">
+        </div>
+
+    </div>
+
+    <!-- Controls -->
+    <button class="carousel-control-prev" type="button"
+            data-bs-target="#homeSlider" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+    </button>
+
+    <button class="carousel-control-next" type="button"
+            data-bs-target="#homeSlider" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+    </button>
+
+</div>
+<!-- Slider End -->
+
+<!-- Hero -->
+<section class="hero text-center text-white">
+    <div class="overlay">
+        <div class="container">
+        
+<div class="container search-box">
+  <div class="card shadow-lg border-0">
+    <div class="card-body p-4">
+
+      <div class="row">
+
+        <div class="col-md-5 mb-2">
+          <input type="text" id="citySearch" class="form-control" placeholder="Enter City (e.g. Karachi)">
+        </div>
+
+        <div class="col-md-5 mb-2">
+          <input type="text" id="areaSearch" class="form-control" placeholder="Enter Area (e.g. DHA)">
+        </div>
+
+        <div class="col-md-2 mb-2">
+          <button class="btn btn-warning w-100" onclick="searchProperties()">
+            Search
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="properties" class="py-5">
+<div class="container">
+
+\
+<div class="row g-4" id="propertyList">
+
+<!-- CARD 1 -->
+<div class="col-md-4 property-item" data-city="galyat" data-area="galyat">
+    <div class="card property-card shadow">
+        <img src="c:\Users\M.A COMPUTERS\Desktop\real state website\download (1).jfif" class="card-img-top">
+
+        <div class="card-body">
+            <h5>small cottage</h5>
+            <p>galyat</p>
+            
+            <h4 class="text-primary">PKR 5 Crore</h4>
+            <button class="btn btn-dark w-100">View Details</button>
+        </div>
+    </div>
+</div>
+
+<!-- CARD 2 -->
+<div class="col-md-4 property-item" data-city="islamabad" data-area="D-12">
+    <div class="card property-card shadow">
+        <img src="c:\Users\M.A COMPUTERS\Desktop\real state website\download.jfif" class="card-img-top">
+
+        <div class="card-body">
+            <h5>Modern House</h5>
+            <p>D-12 Town</p>
+            <h4 class="text-primary">PKR 3.8 Crore</h4>
+            <button class="btn btn-dark w-100">View Details</button>
+        </div>
+    </div>
+</div>
+
+<!-- CARD 3 -->
+<div class="col-md-4 property-item" data-city="Islamabad" data-area="F-11">
+    <div class="card property-card shadow">
+        <img src="c:\Users\M.A COMPUTERS\Desktop\real state website\images.jfif" class="card-img-top">
+
+        <div class="card-body">
+            <h5>Family Home</h5>
+            <p>Islamabad F-11</p>
+            <h4 class="text-primary">PKR 4.5 Crore</h4>
+            <button class="btn btn-dark w-100">View Details</button>
+        </div>
+    </div>
+</div>
+
+</div>
+</div>
+</section>
+<section id="properties" class="py-5">
+<div class="container">
+
+
+
+<div class="row g-4" id="propertyList">
+
+<!-- CARD 1 -->
+<div class="col-md-4 property-item" data-city="islamabad" data-area="F-6">
+    <div class="card property-card shadow">
+        <img src="c:\Users\M.A COMPUTERS\Desktop\real state website\images (1).jfif" class="card-img-top">
+
+        <div class="card-body">
+            <h5>Luxury Villa</h5>
+            <p>F-6 area</p>
+            
+            <h4 class="text-primary">PKR 7 Crore</h4>
+            <button class="btn btn-dark w-100">View Details</button>
+        </div>
+    </div>
+</div>
+
+<!-- CARD 2 -->
+<div class="col-md-4 property-item" data-city="murree" data-area="patriata">
+    <div class="card property-card shadow">
+        <img src="c:\Users\M.A COMPUTERS\Desktop\real state website\images (2).jfif" class="card-img-top">
+
+        <div class="card-body">
+            <h5>Modern House</h5>
+            <p>patriata</p>
+            <h4 class="text-primary">PKR 3.45 Crore</h4>
+            <button class="btn btn-dark w-100">View Details</button>
+        </div>
+    </div>
+</div>
+
+<!-- CARD 3 -->
+<div class="col-md-4 property-item" data-city="Islamabad" data-area="F-11">
+    <div class="card property-card shadow">
+        <img src="c:\Users\M.A COMPUTERS\Desktop\real state website\download (2).jfif" class="card-img-top">
+
+        <div class="card-body">
+            <h5>Family Home</h5>
+            <p>Islamabad F-11</p>
+            <h4 class="text-primary">PKR 5.58 Crore</h4>
+            <button class="btn btn-dark w-100">View Details</button>
+        </div>
+    </div>
+</div>
+
+</div>
+</div>
+</section>
+<section id="properties" class="py-5">
+<div class="container">
+
+
+
+<div class="row g-4" id="propertyList">
+
+<!-- CARD 1 -->
+<div class="col-md-4 property-item" data-city="quetta" data-area="ziarat">
+    <div class="card property-card shadow">
+        <img src="c:\Users\M.A COMPUTERS\Desktop\real state website\images (3).jfif" class="card-img-top">
+
+        <div class="card-body">
+            <h5>Luxury Villa</h5>
+            <p>ziarat</p>
+            
+            <h4 class="text-primary">PKR 4.3 Crore</h4>
+            <button class="btn btn-dark w-100">View Details</button>
+        </div>
+    </div>
+</div>
+
+<!-- CARD 2 -->
+<div class="col-md-4 property-item" data-city="Islamabad" data-area="F-6">
+    <div class="card property-card shadow">
+        <img src="c:\Users\M.A COMPUTERS\Desktop\real state website\images (4).jfif" class="card-img-top">
+
+        <div class="card-body">
+            <h5>Modern House</h5>
+            <p>f-6 area</p>
+            <h4 class="text-primary">PKR 76 lakh </h4>
+            <button class="btn btn-dark w-100">View Details</button>
+        </div>
+    </div>
+</div>
+
+<!-- CARD 3 -->
+<div class="col-md-4 property-item" data-city="Islamabad" data-area="F-11">
+    <div class="card property-card shadow">
+        <img src="c:\Users\M.A COMPUTERS\Desktop\real state website\images (5).jfif" class="card-img-top">
+
+        <div class="card-body">
+            <h5>Family Home</h5>
+            <p>Islamabad F-11</p>
+            <h4 class="text-primary">PKR 99 lakh</h4>
+            <button class="btn btn-dark w-100">View Details</button>
+        </div>
+    </div>
+</div>
+
+</div>
+</div>
+</section>
+<section id="properties" class="py-5">
+<div class="container">
+
+
+
+<div class="row g-4" id="propertyList">
+
+<!-- CARD 1 -->
+<div class="col-md-4 property-item" data-city="islamabad" data-area="F-6">
+    <div class="card property-card shadow">
+        <img src="c:\Users\M.A COMPUTERS\Desktop\real state website\images (6).jfif" class="card-img-top">
+
+        <div class="card-body">
+            <h5>Luxury Villa</h5>
+            <p>f-6 area</p>
+            
+            <h4 class="text-primary">PKR 5.59 Crore</h4>
+            <button class="btn btn-dark w-100">View Details</button>
+        </div>
+    </div>
+</div>
+
+<!-- CARD 2 -->
+<div class="col-md-4 property-item" data-city="hunza valley" data-area="karimabad">
+    <div class="card property-card shadow">
+        <img src="c:\Users\M.A COMPUTERS\Desktop\real state website\download (3).jfif" class="card-img-top">
+
+        <div class="card-body">
+            <h5>Modern House</h5>
+            <p>karimabad</p>
+            <h4 class="text-primary">PKR 4.43 Crore</h4>
+            <button class="btn btn-dark w-100">View Details</button>
+        </div>
+    </div>
+</div>
+
+<!-- CARD 3 -->
+<div class="col-md-4 property-item" data-city="Islamabad" data-area="F-11">
+    <div class="card property-card shadow">
+        <img src="c:\Users\M.A COMPUTERS\Desktop\real state website\images (7).jfif" class="card-img-top">
+
+        <div class="card-body">
+            <h5>Family Home</h5>
+            <p>Islamabad F-11</p>
+            <h4 class="text-primary">PKR 3.90 Crore</h4>
+            <button class="btn btn-dark w-100">View Details</button>
+        </div>
+    </div>
+</div>
+
+</div>
+</div>
+</section>
+<section id="properties" class="py-5">
+<div class="container">
+
+
+
+<div class="row g-4" id="propertyList">
+
+<!-- CARD 1 -->
+<div class="col-md-4 property-item" data-city="sri paye" data-area="meadows area">
+    <div class="card property-card shadow">
+        <img src="c:\Users\M.A COMPUTERS\Desktop\real state website\images (8).jfif" class="card-img-top">
+
+        <div class="card-body">
+            <h5>sri payi</h5>
+            <p>meadows area</p>
+            
+            <h4 class="text-primary">PKR 2.73 Crore</h4>
+            <button class="btn btn-dark w-100">View Details</button>
+        </div>
+    </div>
+</div>
+
+<!-- CARD 2 -->
+<div class="col-md-4 property-item" data-city="murree" data-area="lower topa">
+    <div class="card property-card shadow">
+        <img src="c:\Users\M.A COMPUTERS\Desktop\real state website\images (9).jfif" class="card-img-top">
+
+        <div class="card-body">
+            <h5>murree</h5>
+            <p>lower topa</p>
+            <h4 class="text-primary">PKR 2.89 Crore</h4>
+            <button class="btn btn-dark w-100">View Details</button>
+        </div>
+    </div>
+</div>
+
+<!-- CARD 3 -->
+<div class="col-md-4 property-item" data-city="neelum valley" data-area="ratti gali">
+    <div class="card property-card shadow">
+        <img src="c:\Users\M.A COMPUTERS\Desktop\real state website\download (4).jfif" class="card-img-top">
+
+        <div class="card-body">
+            <h5>Family Home</h5>
+            <p>ratti gali</p>
+            <h4 class="text-primary">PKR 6.5 Crore</h4>
+            <button class="btn btn-dark w-100">View Details</button>
+        </div>
+    </div>
+</div>
+
+</div>
+</div>
+</section>
+<section id="properties" class="py-5">
+<div class="container">
+
+
+<div class="row g-4" id="propertyList">
+
+<!-- CARD 1 -->
+<div class="col-md-4 property-item" data-city="neelum " data-area="keran">
+    <div class="card property-card shadow">
+        <img src="c:\Users\M.A COMPUTERS\Desktop\real state website\download (5).jfif" class="card-img-top">
+
+        <div class="card-body">
+            <h5>neelum valley</h5>
+            <p>keran</p>
+            
+            <h4 class="text-primary">PKR 6.02 Crore</h4>
+            <button class="btn btn-dark w-100">View Details</button>
+        </div>
+    </div>
+</div>
+
+<!-- CARD 2 -->
+<div class="col-md-4 property-item" data-city="neelum valley" data-area="keran">
+    <div class="card property-card shadow">
+        <img src="c:\Users\M.A COMPUTERS\Desktop\real state website\download (6).jfif" class="card-img-top">
+
+        <div class="card-body">
+            <h5>Modern House</h5>
+            <p>keran</p>
+            <h4 class="text-primary">PKR 4.53 Crore</h4>
+            <button class="btn btn-dark w-100">View Details</button>
+        </div>
+    </div>
+</div>
+
+<!-- CARD 3 -->
+<div class="col-md-4 property-item" data-city="neelum valley" data-area="arang kel">
+    <div class="card property-card shadow">
+        <img src="c:\Users\M.A COMPUTERS\Desktop\real state website\images (10).jfif" class="card-img-top">
+
+        <div class="card-body">
+            <h5>Family Home</h5>
+            <p>arang kel</p>
+            <h4 class="text-primary">PKR 1.56 Crore</h4>
+            <button class="btn btn-dark w-100">View Details</button>
+        </div>
+    </div>
+</div>
+
+</div>
+</div>
+</section>
+<section id="properties" class="py-5">
+<div class="container">
+
+
+
+<div class="row g-4" id="propertyList">
+
+<!-- CARD 1 -->
+<div class="col-md-4 property-item" data-city="kaghan" data-area="jhalkad">
+    <div class="card property-card shadow">
+        <img src="c:\Users\M.A COMPUTERS\Desktop\real state website\images (11).jfif" class="card-img-top">
+
+        <div class="card-body">
+            <h5>kaghan</h5>
+            <p>jhalkad</p>
+            
+            <h4 class="text-primary">PKR 1.90 Crore</h4>
+            <button class="btn btn-dark w-100">View Details</button>
+        </div>
+    </div>
+</div>
+
+<!-- CARD 2 -->
+<div class="col-md-4 property-item" data-city="kaghan" data-area="Batakundi">
+    <div class="card property-card shadow">
+        <img src="c:\Users\M.A COMPUTERS\Desktop\real state website\images (12).jfif" class="card-img-top">
+
+        <div class="card-body">
+            <h5>kaghan</h5>
+            <p>Batakundi</p>
+            <h4 class="text-primary">PKR 3.8 Crore</h4>
+            <button class="btn btn-dark w-100">View Details</button>
+        </div>
+    </div>
+</div>
+
+<!-- CARD 3 -->
+<div class="col-md-4 property-item" data-city="kaghan" data-area="batakundi">
+    <div class="card property-card shadow">
+        <img src="c:\Users\M.A COMPUTERS\Desktop\real state website\download (7).jfif" class="card-img-top">
+
+        <div class="card-body">
+            <h5>kaghan</h5>
+            <p>batakundi</p>
+            <h4 class="text-primary">PKR 4.95 Crore</h4>
+            <button class="btn btn-dark w-100">View Details</button>
+        </div>
+    </div>
+</div>
+
+</div>
+</div>
+</section>
+<section id="properties" class="py-5">
+<div class="container">
+
+
+<div class="row g-4" id="propertyList">
+
+<!-- CARD 1 -->
+<div class="col-md-4 property-item" data-city="murree" data-area="kashmir point">
+    <div class="card property-card shadow">
+        <img src="c:\Users\M.A COMPUTERS\Desktop\real state website\download (8).jfif" class="card-img-top">
+
+        <div class="card-body">
+            <h5>murree</h5>
+            <p>kashmir point</p>
+            
+            <h4 class="text-primary">PKR 3 Crore</h4>
+            <button class="btn btn-dark w-100">View Details</button>
+        </div>
+    </div>
+</div>
+
+<!-- CARD 2 -->
+<div class="col-md-4 property-item" data-city="murree" data-area="changla gali">
+    <div class="card property-card shadow">
+        <img src="c:\Users\M.A COMPUTERS\Desktop\real state website\images (13).jfif" class="card-img-top">
+
+        <div class="card-body">
+            <h5>murree</h5>
+            <p>changla gali</p>
+            <h4 class="text-primary">PKR 2.57 Crore</h4>
+            <button class="btn btn-dark w-100">View Details</button>
+        </div>
+    </div>
+</div>
+
+<!-- CARD 3 -->
+<div class="col-md-4 property-item" data-city="murree" data-area="jhika gali">
+    <div class="card property-card shadow">
+        <img src="c:\Users\M.A COMPUTERS\Desktop\real state website\images (14).jfif" class="card-img-top">
+
+        <div class="card-body">
+            <h5>murree</h5>
+            <p>jhika gali</p>
+            <h4 class="text-primary">PKR 4.78 Crore</h4>
+            <button class="btn btn-dark w-100">View Details</button>
+        </div>
+    </div>
+</div>
+
+</div>
+</div>
+</section>
+<section id="properties" class="py-5">
+<div class="container">
+
+
+
+<div class="row g-4" id="propertyList">
+
+<!-- CARD 1 -->
+<div class="col-md-4 property-item" data-city="hunza valley" data-area="altit">
+    <div class="card property-card shadow">
+        <img src="c:\Users\M.A COMPUTERS\Desktop\real state website\download (9).jfif" class="card-img-top">
+
+        <div class="card-body">
+            <h5>hunza valley</h5>
+            <p>altit</p>
+            
+            <h4 class="text-primary">PKR 7 Crore</h4>
+            <button class="btn btn-dark w-100">View Details</button>
+        </div>
+    </div>
+</div>
+
+<!-- CARD 2 -->
+<div class="col-md-4 property-item" data-city="hunza valley" data-area="baltit">
+    <div class="card property-card shadow">
+        <img src="c:\Users\M.A COMPUTERS\Desktop\real state website\images (15).jfif" class="card-img-top">
+
+        <div class="card-body">
+            <h5>hunza valley</h5>
+            <p>baltit</p>
+            <h4 class="text-primary">PKR 6.09 Crore</h4>
+            <button class="btn btn-dark w-100">View Details</button>
+        </div>
+    </div>
+</div>
+
+<!-- CARD 3 -->
+<div class="col-md-4 property-item" data-city="hunza valley" data-area="gulmit">
+    <div class="card property-card shadow">
+        <img src="c:\Users\M.A COMPUTERS\Desktop\real state website\download (10).jfif" class="card-img-top">
+
+        <div class="card-body">
+            <h5>hunza valley</h5>
+            <p>gulmit</p>
+            <h4 class="text-primary">PKR 4.56 Crore</h4>
+            <button class="btn btn-dark w-100">View Details</button>
+        </div>
+    </div>
+</div>
+
+</div>
+</div>
+</section>
+<section id="properties" class="py-5">
+<div class="container">
+
+
+
+<div class="row g-4" id="propertyList">
+
+<!-- CARD 1 -->
+<div class="col-md-4 property-item" data-city="naran" data-area="kiwai">
+    <div class="card property-card shadow">
+        <img src="c:\Users\M.A COMPUTERS\Desktop\real state website\download (11).jfif" class="card-img-top">
+
+        <div class="card-body">
+            <h5>naran</h5>
+            <p>Kiwai</p>
+            
+            <h4 class="text-primary">PKR 2.34 Crore</h4>
+            <button class="btn btn-dark w-100">View Details</button>
+        </div>
+    </div>
+</div>
+
+<!-- CARD 2 -->
+<div class="col-md-4 property-item" data-city="naran" data-area="babusar top">
+    <div class="card property-card shadow">
+        <img src="c:\Users\M.A COMPUTERS\Desktop\real state website\images (16).jfif" class="card-img-top">
+
+        <div class="card-body">
+            <h5>naran</h5>
+            <p>babusar top</p>
+            <h4 class="text-primary">PKR 2.90 Crore</h4>
+            <button class="btn btn-dark w-100">View Details</button>
+        </div>
+    </div>
+</div>
+
+<!-- CARD 3 -->
+<div class="col-md-4 property-item" data-city="naran" data-area="saif ul malook">
+    <div class="card property-card shadow">
+        <img src="c:\Users\M.A COMPUTERS\Desktop\real state website\images (17).jfif" class="card-img-top">
+
+        <div class="card-body">
+            <h5>naran</h5>
+            <p>saif ul malook</p>
+            <h4 class="text-primary">PKR 3.83 Crore</h4>
+            <button class="btn btn-dark w-100">View Details</button>
+        </div>
+    </div>
+</div>
+
+</div>
+</div>
+</section>
+
+
+
+<!-- About -->
+<section id="about" class="bg-light py-5">
+<div class="container text-center">
+<h2>About Us</h2>
+<p>
+Welcome to FARFROM, a premium real estate company specializing in exclusive properties located in breathtaking mountain regions across Pakistan. We are dedicated to connecting clients with homes, vacation retreats, and investment opportunities in some of the most peaceful and naturally beautiful landscapes in the country.
+
+Our focus is on carefully selected properties in areas such as Hunza, Swat, Naran, Kaghan, Neelum Valley, Murree, and other high-altitude destinations, where nature meets comfort and luxury living.
+
+We believe that a home is more than just a property—it is a lifestyle experience. That’s why we offer personalized guidance, transparent dealings, and trusted services to help our clients find the perfect mountain escape or investment opportunity.
+
+Whether you are looking for a serene holiday home, a profitable investment, or a luxury mountain villa, our team ensures a smooth and reliable buying experience from start to finish.
+
+At FARFROM, we don’t just sell property—we help you own a piece of nature.
+</p>
+</div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="py-5">
+<div class="container">
+<h2 class="text-center mb-4">Contact Us</h2>
+
+<form>
+<div class="row">
+<div class="col-md-6 mb-3">
+<input type="text" class="form-control" placeholder="Your Name">
+</div>
+
+<div class="col-md-6 mb-3">
+<input type="email" class="form-control" placeholder="Email">
+</div>
+</div>
+
+<textarea class="form-control mb-3" rows="5" placeholder="Message"></textarea>
+
+<button class="btn btn-primary">Send Message</button>
+</form>
+
+</div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-dark text-white text-center py-3">
+<p class="mb-0">© 2026 FARFROM </p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+function searchProperties(){
+
+    let city = document.getElementById("citySearch").value.toLowerCase().trim();
+    let area = document.getElementById("areaSearch").value.toLowerCase().trim();
+
+    let properties = document.querySelectorAll(".property-item");
+
+    properties.forEach(item => {
+
+        let itemCity = item.getAttribute("data-city").toLowerCase();
+        let itemArea = item.getAttribute("data-area").toLowerCase();
+
+        let cityMatch = city === "" || itemCity.includes(city);
+        let areaMatch = area === "" || itemArea.includes(area);
+
+        if(cityMatch && areaMatch){
+            item.style.display = "";
+        } else {
+            item.style.display = "none";
+        }
+
+    });
+}
+</script>
+
+</body>
+</html>
